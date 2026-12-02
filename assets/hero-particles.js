@@ -168,15 +168,6 @@
     uniform float time,pixelRatio;
     uniform vec3 pointer;
     varying vec4 color;
-    vec3 gold(float value){
-  float v=clamp(value,0.,.999)*5.;
-  vec3 a=vec3(.72,.39,.055),b=vec3(.88,.56,.12);
-  if(v>=1.){a=b;b=vec3(1.,.70,.22);}
-  if(v>=2.){a=b;b=vec3(1.,.81,.38);}
-  if(v>=3.){a=b;b=vec3(1.,.89,.57);}
-  if(v>=4.){a=b;b=vec3(1.,.96,.78);}
-  return mix(a,b,fract(v));
-}
     vec3 liquid(vec2 uv,float t){
       vec2 q=vec2(uv.x*3.,uv.y);
       float a=q.y*5.+sin(q.x*2.-t*.65)*1.5;
@@ -186,9 +177,9 @@
     }
     void main(){
       vec2 point=target;
-      // Ink and gold follow the SAME smooth field to keep the image registered.
+      // Text and background dots follow the same field to stay aligned.
       // Tiny per-dot drift adds fluid texture without dissolving the lettering.
-      float ink=step(.5,rgba.r);
+      float ink=1.-step(.5,rgba.r);
       vec2 uv=target/resolution;
       vec3 surface=liquid(uv,time);
       float edge=smoothstep(0.,.07,uv.x)*smoothstep(0.,.07,1.-uv.x)*
@@ -205,11 +196,8 @@
       point+=delta/max(distance,1.)*push;
       gl_Position=vec4(point.x/resolution.x*2.-1.,1.-point.y/resolution.y*2.,0.,1.);
       gl_PointSize=detail.x*pixelRatio;
-      vec3 shaded=gold(clamp(rgba.g+surface.z,.12,1.));
-      color=vec4(
-      mix(shaded, vec3(.025,.019,.012), ink),
-      rgba.a
-    );
+      vec3 shaded=mix(vec3(.04,.12,.21),vec3(.08,.34,.37),clamp(rgba.g+surface.z,0.,1.));
+      color=vec4(mix(shaded,vec3(.88,1.,.96),ink),rgba.a);
     }`;
 
   // Read individual text-line rectangles, then draw glyphs with the same font.
@@ -262,11 +250,11 @@
     function push(x,y,r,g,b,size){
       points.push(x,y,r,g,b,1,size,random());
     }
-    // Coarse, warm dots build the entire card; finer dark dots resolve letters.
+    // Coarser dots shade the card and finer mint dots form the letters.
     const spacing=2.4,dotSize=2.2;
     for(let y=2;y<height-1;y+=spacing)for(let x=2;x<width-1;x+=spacing){
       if(alphaAt(x,y)>50)continue;
-      // Store a continuous gold-palette coordinate in green for the shader.
+      // The green channel carries the background shade.
       const shade=.48+random()*.32+Math.sin(x/width*6.+y/height*2.)*.08;
       push(x+(random()-.5)*.9,y+(random()-.5)*.9,1,shade,.4,dotSize);
     }
