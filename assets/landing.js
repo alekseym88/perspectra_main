@@ -1,7 +1,5 @@
 (() => {
   'use strict';
-  const saleEndsAt = document.querySelector('#launch-terms time').dateTime;
-  if (Date.now() > Date.parse(saleEndsAt)) document.body.dataset.launchOffer = 'false';
   const assets = new URL('.', document.currentScript.src);
   const url = name => new URL(name, assets).href;
   const $ = selector => document.querySelector(selector);
