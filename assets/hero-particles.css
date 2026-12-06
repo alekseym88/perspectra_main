@@ -55,3 +55,74 @@
 @media(forced-colors:active){
   .hero .launch-promo{color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none}
 }
+
+.pro-offer {
+  container-type: inline-size;
+  border: 1px solid #826c46;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #302a33, #1b192b 75%);
+  text-align: start;
+}
+.pro-offer-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline-end: 1.25rem;
+}
+.pro-offer-discount {
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  padding: 1.2rem;
+  border-radius: 13px 0 0 13px;
+  color: #302116;
+  background: linear-gradient(130deg, #ffe0a4, #edb568);
+  font: 700 clamp(2rem, 7cqi, 3.25rem)/1 var(--heading);
+  letter-spacing: -.065em;
+}
+.pro-offer-discount span, .pro-offer-limit {
+  font: 700 .75rem/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.pro-offer-discount span { margin-top: .35rem; }
+.pro-offer-details { padding-block: 1.1rem; }
+.pro-offer-limit { color: #ffcf85; }
+.pro-offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .5em;
+  align-items: baseline;
+  margin-block: .25rem;
+  font: 600 clamp(1.1rem, 3.4cqi, 1.55rem)/1.3 var(--sans);
+  color: #fff8ed;
+}
+.pro-offer-price s, .pro-offer-terms { font: 400 .875rem/1.45 var(--sans); color: #ccc5d2; }
+.pro-offer-link {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .9rem;
+  border: 1px solid #9e8259;
+  border-radius: 6px;
+  color: #ffdda5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pro-offer-link:hover { background: #ffcd7d17; }
+@container (max-width: 32rem) {
+  .pro-offer-layout { grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .pro-offer-discount {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    border-radius: 13px 13px 0 0;
+    padding: .65rem 1rem;
+  }
+  .pro-offer-discount span { margin: 0; }
+  .pro-offer-details { padding: .85rem 1rem .65rem; }
+  .pro-offer-link { justify-self: start; margin: 0 1rem .85rem; }
+}

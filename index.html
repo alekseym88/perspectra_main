@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/landing.css?v=3d06e992c1">
   <link rel="stylesheet" href="assets/reference-surfaces.css?v=43d80910ae">
-  <link rel="stylesheet" href="assets/hero-particles.css?v=mint-1">
+  <link rel="stylesheet" href="assets/hero-particles.css?v=2df2a0e0ce">
   <script defer src="assets/manifest.js?v=0eeec772b5"></script>
   <script defer src="assets/three-r160.min.js"></script>
   <script defer src="assets/landing.js?v=62cead9ce2"></script>
@@ -24,6 +24,16 @@
 <main class="page">
   <section class="hero section" aria-labelledby="hero-title">
     <div class="hero-terrain" aria-hidden="true"><canvas width="900" height="560"></canvas></div>
+    <aside class="pro-offer" aria-label="Limited-time Perspectra Pro offer">
+      <div class="pro-offer-layout">
+        <strong class="pro-offer-discount">30% <span>off Pro only</span></strong>
+        <div class="pro-offer-details">
+          <p class="pro-offer-limit">Limited-time offer</p>
+          <p class="pro-offer-price">Perspectra Pro <strong>$35</strong> <s><span class="sr-only">Previously </span>$50</s></p>
+          <p class="pro-offer-terms">The price rises when the motion capture tools leave beta.</p>
+        </div>
+      </div>
+    </aside>
     <p class="eyebrow"><span class="tiny-square"></span>A smarter camera tracking for Blender</p>
     <h1 id="hero-title"><span>Solve the camera</span> <span>in one click.</span></h1>
     <p class="hero-copy">In one click, Perspectra estimates the lens, aligns the floor, and solves the camera move, even for fisheye.</p>
@@ -341,7 +351,7 @@
     <div class="plan-grid" id="plan-cards">
     <article class="plan"><span class="plan-for">FOR PHOTO MATCHING</span><h3>Lite</h3><p>Match camera perspective from a image.</p><p class="price">$14<small>one-time purchase</small></p><ul><li>Automatic photo camera matching</li><li>Lens distortion correction</li><li>Guides, level verticals, floor + scale</li></ul></article>
     <article class="plan featured"><span class="plan-for">FOR VIDEO TRACKING</span><h3>Standard</h3><p>Track video. Match geometry primitives to image.</p><p class="price">$28<small>one-time purchase</small></p><ul><li>Everything in Lite</li><li>Video camera tracking, all presets</li><li>Full manual repair workflow</li><li>Primitive fitting from photos</li></ul></article>
-    <article class="plan"><span class="plan-for">FOR VIDEO MOTION CAPTURE + 3D GEOMETRY</span><h3>Pro</h3><p>Bring motion and geometry from footage into your scene.</p><p class="price">$50<small>one-time purchase</small></p><ul><li>Everything in Standard</li><li>Photo meshes</li><li>Capture human pose from photos</li><li>Human motion from video</li><li>Video object reconstruction</li><li>Textured scans from video</li></ul></article>
+    <article class="plan"><span class="plan-for">FOR VIDEO MOTION CAPTURE + 3D GEOMETRY</span><h3 id="pro-plan">Pro</h3><p>Bring motion and geometry from footage into your scene. Save 30% until the motion capture tools leave beta.</p><p class="price"><span class="regular-price" style="font-size: 17px;"><s>$50</s></span><span class="sale-price">$35</span><small>one-time purchase</small></p><ul><li>Everything in Standard</li><li>Photo meshes</li><li>Capture human pose from photos</li><li>Human motion from video</li><li>Video object reconstruction</li><li>Textured scans from video</li></ul></article>
   </div>
   <aside class="refund-guarantee" aria-labelledby="refund-title">
     <div class="guarantee-mark" aria-hidden="true"><svg class="line-icon" data-feature-icon="refund-guarantee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5Z"/><path d="M8 10a4 4 0 1 1 1 5m-1-8v3h3"/></svg></div>
@@ -392,7 +402,7 @@
 <thead><tr class="comparison-bands"><th id="cmp-workflow" scope="col" rowspan="2">Workflow</th><th id="cmp-perspectra" scope="colgroup" colspan="3">Perspectra <small>One-time purchase</small></th><th id="cmp-others" scope="colgroup" colspan="5" style="text-align: center;">Paid alternatives</th></tr><tr class="product-head">
 <th id="cmp-lite" scope="col" headers="cmp-perspectra" class="our-edition lite">Lite<span class="column-price">$14</span></th>
 <th id="cmp-standard" scope="col" headers="cmp-perspectra" class="our-edition standard">Standard<span class="column-price">$28</span></th>
-<th id="cmp-pro" scope="col" headers="cmp-perspectra" class="our-edition pro">Pro<span class="column-price">$50</span></th>
+<th id="cmp-pro" scope="col" headers="cmp-perspectra" class="our-edition pro">Pro<span class="column-price">$35 during beta</span></th>
 <th id="cmp-plotter" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/perspective-plotter" target="_blank" rel="noopener" aria-label="Perspective Plotter: official features and pricing">Perspective Plotter ↗</a><span class="column-price">$18</span></th>
 <th id="cmp-ct7" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/camera-tracker" target="_blank" rel="noopener" aria-label="Camera Tracker 7: official version-specific features">Camera Tracker 7 ↗</a><span class="column-price">$35</span></th>
 <th id="cmp-geo" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://keentools.io/products/geotracker-for-blender" target="_blank" rel="noopener" aria-label="GeoTracker: official features and pricing">GeoTracker ↗</a><span class="column-price">$19.99/mo</span></th>
@@ -586,10 +596,10 @@
 <article class="standard-takeaway"><div class="takeaway-plan"><span>Standard</span><strong>$28</strong></div><div><h4>Photo and video camera tracking in one add-on.</h4>
   <p>Standard includes everything in Lite, plus automatic video camera tracking, tools to fix tracking errors, and the ability to create 3D primitives from photos. Refine difficult shots using additional points, edges, surfaces, and local corrections.</p>
   <p style="margin-top: 12px;color: #eee;">Perspective Plotter ($18) and Camera Tracker 7 ($35) cover image and video tracking for $53 together. Standard combines both workflows, with extra tools for scene setup and tracking refinement.</p></div></article>
-<article class="pro-takeaway"><div class="takeaway-plan"><span>Pro</span><strong>$50</strong></div><div>
+<article class="pro-takeaway"><div class="takeaway-plan"><span>Pro</span><span class="regular-price"><span class="sr-only">Original price </span><s>$50</s></span><strong class="sale-price">$35</strong></div><div>
   <h4>A complete 3D workflow inone add-on.</h4>
   <p>Pro includes everything in Lite and Standard, plus 3D mesh reconstruction, human pose and motion tracking, and the ability to reconstruct objects from photos and videos. Match cameras, fix difficult tracks, and bring people and objects into your Blender scene without switching between add-ons.</p>
-  <p style="margin-top: 12px;color: #eee;">Buying similar tools separately—Perspective Plotter ($18), Camera Tracker 7 ($35), and MotionGen Pro ($29)—would cost $82, with GeoTracker adding another $19.99 per month for object tracking. Perspectra Pro brings these workflows together for just $50, paid once, with free updates.</p></div></article>
+  <p style="margin-top: 12px;color: #eee;">Buying similar tools separately—Perspective Plotter ($18), Camera Tracker 7 ($35), and MotionGen Pro ($29)—would cost $82, with GeoTracker adding another $19.99 per month for object tracking. Perspectra Pro brings these workflows together for a one-time beta price of $35, with free updates.</p></div></article>
 </div><p class="footnote">Workflow details reviewed 23 November 2026 against product documentation. Availability refers to the named workflow in each add-on, not features supplied by a separate tool. These are feature comparisons, not measured accuracy rankings. Prices and release terms may change.</p></section>
 
   <section class="section paper local" aria-labelledby="local-title">
