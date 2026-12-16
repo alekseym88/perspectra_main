@@ -2,6 +2,11 @@
   'use strict';
   const assets = new URL('.', document.currentScript.src);
   const url = name => new URL(name, assets).href;
+  function referralLink(href) {
+    const link = new URL(href, document.baseURI);
+    link.searchParams.set('ref', '7487');
+    return link.href;
+  }
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   function setPreviewLoading(button, loading, label = 'Loading tracking data…') {
@@ -108,6 +113,63 @@
   new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; updateHeroMotion(); }).observe(hero);
   updateHeroMotion();
 
+  const comparison = $('.tracker-video a');
+  comparison.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    pauseOthers();
+    const player = document.createElement('iframe');
+    const id = new URL(comparison.href).pathname.slice(1);
+    player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+    player.title = 'Blender and Perspectra camera tracking comparison';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    comparison.replaceWith(player);
+    player.focus({preventScroll: true});
+  });
+
+  function setupReviews() {
+    const track = $('#review-track');
+    const slides = [...track.children];
+    const controls = $('.review-controls');
+    const markers = $('.review-markers');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    function show(index) {
+      const next = (index + slides.length) % slides.length;
+      track.scrollTo({
+        left: next * track.clientWidth,
+        behavior: reduceMotion.matches || Math.abs(next - current()) > 1 ? 'instant' : 'smooth'
+      });
+    }
+    slides.forEach((slide, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Show review ' + slide.getAttribute('aria-label'));
+      button.setAttribute('aria-controls', track.id);
+      button.addEventListener('click', () => show(i));
+      markers.append(button);
+    });
+    controls.firstElementChild.addEventListener('click', () => show(current() - 1));
+    controls.lastElementChild.addEventListener('click', () => show(current() + 1));
+    function sync() {
+      const index = current();
+      if (!slides[index]) return;
+      [...markers.children].forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
+      $('#review-status').textContent = 'Review ' + slides[index].getAttribute('aria-label') +
+        ' by ' + slides[index].querySelector('.review-author').textContent;
+    }
+    let timer;
+    track.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(sync, 100);
+    }, {passive: true});
+    controls.hidden = false;
+    sync();
+  }
+  setupReviews();
+
   // The gallery uses the same manifest as the published queue results.
   // Keeping labels, original downloads and availability together avoids a second clip list.
   const catalog = window.PerspectraManifest || [];
@@ -137,15 +199,32 @@
     active.pause();
     if (remove) { active.remove(); active = null; }
   };
+  function formatRuntime(value) {
+    if (!Number.isFinite(value) || value <= 0) return '';
+    const seconds = Math.round(value);
+    if (seconds < 60) return seconds + ' s';
+    const rest = seconds % 60;
+    return Math.floor(seconds / 60) + ' min' + (rest ? ' ' + rest + ' s' : '');
+  }
   function updateSelection() {
     const entry = entryFor(clip[0]), ready = !!selectedResult(entry);
-    const seconds = selectedResult(entry)?.processingSeconds;
-    const minutes = Math.round(seconds / 60);
-    const runtime = minutes >= 60 ? Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min' : minutes + ' min';
+    // Fast benchmarks use the same source, but the gallery plays previously exported cameras.
+    const benchmark = entry.fastPassSeconds ?? entry.fastWorkerSeconds;
+    const originalTime = selectedResult(entry)?.processingSeconds;
+    const runtime = formatRuntime(benchmark ?? originalTime);
     $('#clip-detail').hidden = !ready;
     $('#clip-mode').textContent = cameraLabel(entry, cameraMode);
-    $('#clip-runtime').hidden = !Number.isFinite(seconds);
-    $('#clip-runtime dd').textContent = Number.isFinite(seconds) ? '≈ ' + runtime : '';
+    $('#clip-runtime').hidden = !ready || !runtime;
+    $('#clip-runtime dt span').textContent = benchmark ? 'Fast pass only' : 'Original preview time';
+    $('#clip-runtime dd').textContent = runtime ? '≈ ' + runtime : '';
+    const note = $('#clip-timing-note');
+    note.hidden = !ready || !benchmark;
+    const timingDetails = entry.fastWorkerSeconds
+      ? 'The separate Fast test timed the CPU solve only, excluding camera setup in Blender and Refine.'
+      : 'We timed a separate Fast pass on this clip with Ignore People off, before Refine.';
+    const previewTime = cameraMode === 'normal' && originalTime
+      ? 'The Normal preview took about ' + formatRuntime(originalTime) + '. ' : '';
+    note.textContent = benchmark ? previewTime + timingDetails : '';
     $('#clip-detail-status').hidden = ready;
     $('#clip-detail-status').textContent = 'Tracking preview pending';
     setPreviewLoading($('#launch-automatic'), false);
@@ -153,7 +232,7 @@
     $('#launch-automatic').lastElementChild.textContent = ready ? 'Track video' : 'Tracking preview pending';
     const original = $('#clip-original');
     const { provider } = entry.original;
-    original.href = url(entry.original.url);
+    original.href = referralLink(url(entry.original.url));
     if (provider) {
       original.querySelector('span').textContent = 'Original video · ' + provider;
       original.setAttribute('aria-label', 'Original video · ' + provider + ' (' + entry.title + ', opens in a new tab)');
@@ -359,7 +438,7 @@
       const isMesh = scans.querySelector('[name=scan-view]:checked').value === 'mesh';
       scans.querySelector('.scan-cover').hidden = true;
       const original = scans.querySelector('.media-links a');
-      original.href = url(item.dataset.original);
+      original.href = referralLink(url(item.dataset.original));
       original.textContent = 'Download original ' + key + ' video';
       source.pause();
       source.poster = item.querySelector('img').src;
@@ -517,7 +596,7 @@
         cover.querySelector('img').src = card.querySelector('img').src;
         const source = gallery.querySelector('.media-links a');
         if (source && card.dataset.original) {
-          source.href = card.dataset.original;
+          source.href = referralLink(card.dataset.original);
           const title = card.querySelector('span').textContent.split(' ·')[0];
           source.querySelector('span').textContent = source.hasAttribute('download') ? 'Download original video' : title + ' footage · Pexels';
         }

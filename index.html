@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/landing.css?v=3d06e992c1">
-  <link rel="stylesheet" href="assets/reference-surfaces.css?v=43d80910ae">
+  <link rel="stylesheet" href="assets/reference-surfaces.css?v=6e189f4ab3">
   <link rel="stylesheet" href="assets/hero-particles.css?v=2df2a0e0ce">
-  <script defer src="assets/manifest.js?v=0eeec772b5"></script>
+  <script defer src="assets/manifest.js?v=5c05de2f2c"></script>
   <script defer src="assets/three-r160.min.js"></script>
-  <script defer src="assets/landing.js?v=62cead9ce2"></script>
+  <script defer src="assets/landing.js?v=d466593499"></script>
   <script defer src="assets/ambient-shader.js?v=review-8"></script>
   <script defer src="assets/hero-particles.js?v=mint-1"></script>
   <script defer src="assets/photo-gallery/results.js?v=01085563c9"></script>
@@ -56,6 +56,19 @@
     </div>
   </section>
 
+  <section class="section tracker-comparison" aria-labelledby="tracker-title">
+    <p class="eyebrow">Blender’s built-in tracker vs. Perspectra</p>
+    <h2 id="tracker-title">What changes with Perspectra?</h2>
+    <div class="tracker-video">
+      <a href="https://youtu.be/d97HOoYTMWE?ref=7487" target="_blank" rel="noopener"
+         aria-label="Play the Blender and Perspectra camera tracking comparison">
+        <img src="https://i.ytimg.com/vi/d97HOoYTMWE/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span aria-hidden="true">▶</span>
+      </a>
+    </div>
+    <a class="watch-comparison" href="https://youtu.be/d97HOoYTMWE?ref=7487" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+  </section>
+
   <section class="section paper why" aria-labelledby="why-title">
     <p class="eyebrow">Why Perspectra</p>
     <h2 id="why-title">Keep your 3D in place.</h2>
@@ -69,7 +82,7 @@
 
 <section class="section tracking-quality" aria-labelledby="quality-title">
       <h2 id="quality-title">Tracking modes</h2>
-      <p>Choose how much analysis your photo or video needs. Use a Fast mode for simple shots, or give Perspectra more time to analyze the lens and scene for more challenging shots.</p>
+      <p>Choose how much analysis your photo or video needs. For video, click Track for a Fast first pass. If you spot drift, Refine reuses the saved result and focuses on the sections that need work.</p>
       <dl class="mode-guide">
         <div class="mode-fast"><dt><svg class="mode-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 2-10 12h7l-1 8 10-13h-7z"/></svg>Fast</dt><dd>A good choice for most clips. The lightest AI models keep tracking fast, and the camera solver checks the fit against the footage.</dd></div>
         <div class="mode-normal"><dt><svg class="mode-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h6m5 0h5M4 17h10m5 0h1"/><circle cx="12" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg>Normal</dt><dd>The default for photos and video. It balances tracking quality with processing time.</dd></div>
@@ -78,7 +91,7 @@
     </section>
 
   <section class="section gallery-section" aria-labelledby="gallery-title">
-    <div class="section-label"><span>TRY IT NOW</span><span>01 / INTERACTIVE LIFE TRACKING</span></div>
+    <div class="section-label"><span>TRY IT NOW</span><span>01 / INTERACTIVE TRACKING</span></div>
     <h2 id="gallery-title">See Perspectra in action.</h2>
     <p class="intro" style="color: var(--ink);">Choose a clip to see the raw tracking result straight after clicking Track, with no manual adjustments. Camera View shows how the camera matches the original footage, while Overview lets you inspect its movement in 3D.</p>
     <p class="gallery-note"><span aria-hidden="true">✦</span> Place a test cube on a tracked point and press play. The ring marks that spot in the footage. Watch the cube’s corner. If it slips away from the ring, you’ve found a drift.</p>
@@ -89,13 +102,14 @@
       <button class="clip-arrow next" type="button" aria-label="Next clips" aria-controls="tracking-clips" hidden></button>
     </div>
     <div id="tracking-gallery" class="demo-shell">
-      <div class="gallery-stage" id="automatic-stage"><div class="demo-cover" id="automatic-cover"><img id="clip-poster" src="assets/clip28-poster.webp" alt="Empty parking source footage" width="1100" height="580" loading="lazy"><button class="play-launch" id="launch-automatic" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Tracking preview pending</span></button></div><div id="automatic-viewer"></div></div>
+      <div class="gallery-stage" id="automatic-stage"><div class="demo-cover" id="automatic-cover"><img id="clip-poster" src="assets/packages-poster.webp" alt="Delivery source footage" width="1100" height="580" loading="lazy"><button class="play-launch" id="launch-automatic" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Tracking preview pending</span></button></div><div id="automatic-viewer"></div></div>
       <header class="clip-summary">
         <dl id="clip-detail" hidden>
-          <div><dt>Tracking mode</dt><dd id="clip-mode"></dd></div>
-          <div id="clip-runtime"><dt>Processing time <small>(run on an Apple M4 Pro)</small></dt><dd></dd>
+          <div><dt>Preview mode</dt><dd id="clip-mode"></dd></div>
+          <div id="clip-runtime"><dt><span>Processing time</span> <small>(Apple M4 Pro)</small></dt><dd></dd>
           </div>
         </dl>
+        <p id="clip-timing-note" hidden></p>
         <p id="clip-detail-status">Loading tracking result…</p>
     <div class="gallery-context" aria-labelledby="gallery-context-title" hidden>
       <h3 id="gallery-context-title"></h3>
@@ -107,9 +121,48 @@
 
     <div class="gallery-compare">
       <p><strong>Already use another tracker?</strong> Try the original footage in it and compare how steadily a cube holds on the same spot.</p>
-      <div class="media-links"><a id="clip-original" href="assets/originals/28.mp4" download="28.mp4" aria-label="Download original video for Empty parking"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Download original video</span></a></div>
+      <div class="media-links"><a id="clip-original" href="https://assets.mixkit.co/videos/31998/31998-720.mp4?ref=7487" target="_blank" rel="noopener" aria-label="Original video · Mixkit (Delivery, opens in a new tab)"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Original video · Mixkit</span></a></div>
     </div>
     <noscript><p class="notice">Enable JavaScript to choose clips and inspect the interactive tracking data. All feature descriptions and plan details remain available below.</p></noscript>
+  </section>
+
+  <section class="section reviews" aria-labelledby="reviews-title" aria-roledescription="carousel">
+    <p class="eyebrow">Selected Superhive reviews</p>
+    <h2 id="reviews-title">What artists say</h2>
+    <div id="review-track" tabindex="0" role="group" aria-label="Review highlights">
+      <div role="group" aria-roledescription="slide" aria-label="1 of 5">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>Perspectra “tracks surprisingly fast and works pretty well!”</p>
+        <small class="review-author">Gwiley</small>
+      </div>
+      <div role="group" aria-roledescription="slide" aria-label="2 of 5">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>A 3D mesh from footage “just by clicking on something in the video!”</p>
+        <small class="review-author">PureMonkey</small>
+      </div>
+      <div role="group" aria-roledescription="slide" aria-label="3 of 5">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>One of the “most impressive and powerful” trackers in 10+ years of work.</p>
+        <small class="review-author">Rachid</small>
+      </div>
+      <div role="group" aria-roledescription="slide" aria-label="4 of 5">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>“Super easy” installation and smooth performance on Mac.</p>
+        <small class="review-author">axeman</small>
+      </div>
+      <div role="group" aria-roledescription="slide" aria-label="5 of 5">
+        <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <p>A simple camera tracking test “worked out perfectly.”</p>
+        <small class="review-author">maltesnack</small>
+      </div>
+    </div>
+    <div class="review-controls" hidden>
+      <button type="button" aria-controls="review-track" aria-label="Previous review">←</button>
+      <div class="review-markers"></div>
+      <button type="button" aria-controls="review-track" aria-label="Next review">→</button>
+    </div>
+    <span id="review-status" class="sr-only" role="status"></span>
+    <a href="https://superhivemarket.com/products/perspectra/ratings?ref=7487" target="_blank" rel="noopener">Read all reviews on Superhive ↗</a>
   </section>
 
   <section class="section automatic paper" aria-labelledby="auto-title">
@@ -153,18 +206,18 @@
       <div class="comparison-stage"><div class="demo-cover"><img loading="lazy" width="960" height="540" src="assets/full/bottle/poster.webp" alt=""><button class="play-launch" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Track video</span></button></div><div class="comparison-viewer"></div></div>
       <p class="demo-message" role="status" hidden></p></div>
       <p class="study-invite">Try this clip in your own tracker and compare how well the points stay on the tabletop objects.</p>
-      <div class="media-links"><a href="assets/originals/6608007-uhd_2160_4096_30fps.mp4" download><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Download original video</span></a></div>
+      <div class="media-links"><a href="assets/originals/6608007-uhd_2160_4096_30fps.mp4?ref=7487" download><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Download original video</span></a></div>
     </section>
     <section class="tracking-quality-detail" aria-labelledby="tracking-quality-heading">
       <h3 id="tracking-quality-heading">See tracking quality frame by frame.</h3>
       <p>Open <strong>Show Tracking Quality</strong> to see where the camera track holds up. The panel flags ranges with blur or fast motion. Select a frame on the color-coded timeline to inspect individual tracks and decide where to make a correction.</p>
       <div class="quality-screens">
         <figure>
-          <a href="assets/tracking-quality-panel.webp"><img loading="lazy" width="672" height="760" src="assets/tracking-quality-panel.webp" alt="Perspectra flags blur in frames 121–160 above the Show Tracking Quality button."></a>
+          <a href="assets/tracking-quality-panel.webp?ref=7487"><img loading="lazy" width="672" height="760" src="assets/tracking-quality-panel.webp" alt="Perspectra flags blur in frames 121–160 above the Show Tracking Quality button."></a>
           <figcaption>Frame ranges to review in the tracking panel</figcaption>
         </figure>
         <figure>
-          <a href="assets/tracking-quality-timeline.webp"><img loading="lazy" width="1828" height="1372" src="assets/tracking-quality-timeline.webp" alt="Tracking timeline at frame 378, with a row for each point and warnings where few points remain."></a>
+          <a href="assets/tracking-quality-timeline.webp?ref=7487"><img loading="lazy" width="1828" height="1372" src="assets/tracking-quality-timeline.webp" alt="Tracking timeline at frame 378, with a row for each point and warnings where few points remain."></a>
           <figcaption>Individual point tracks and the health strip along the timeline</figcaption>
         </figure>
       </div>
@@ -259,7 +312,7 @@
     <div class="demo-shell" data-primitive-scene="pillar" data-footage="garage" data-frame="601">
       <div class="comparison-stage"><div class="demo-cover"><img loading="lazy" width="960" height="540" src="assets/geometry-poster.webp" alt=""><button class="play-launch" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Track video</span></button></div><div class="comparison-viewer"></div></div>
       <p class="demo-message" role="status" hidden></p></div>
-    <div class="media-links"><a target="_blank" rel="noopener" href="https://videos.pexels.com/video-files/7121125/7121125-uhd_4096_2160_25fps.mp4"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Get Garage footage · Pexels</span></a></div>
+    <div class="media-links"><a target="_blank" rel="noopener" href="https://videos.pexels.com/video-files/7121125/7121125-uhd_4096_2160_25fps.mp4?ref=7487"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"/></svg><span>Get Garage footage · Pexels</span></a></div>
       <figure id="primitive-image" class="planned-media" hidden>
         <div id="coffee-scene" class="photo-scene"></div>
       </figure>
@@ -288,7 +341,7 @@
         </div>
       </div>
       <div class="scan-caption"><span role="status"></span><button type="button" data-reset hidden>Reset view</button></div>
-      <div class="media-links"><a href="assets/originals/sneaker_360.mp4" target="_blank" rel="noopener" download><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"></path></svg> Download original sneaker video</a></div>
+      <div class="media-links"><a href="assets/originals/sneaker_360.mp4?ref=7487" target="_blank" rel="noopener" download><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14m0-9H4v16h16v-6"></path></svg> Download original sneaker video</a></div>
     </div><div class="three-notes reconstruction-notes"><article><h3><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg>Follow the subject</h3><p>Collect usable outlines and scene evidence across the clip.</p></article><article><h3><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10m4-12v9m-4-3 9-5"/></svg>Build + texture</h3><p>Perspectra uses a raised detail visible from several angles, such as the mandarin stem, to refine the mesh and align the texture around it.</p></article><article><h3><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>Inspect the coverage</h3><p>Unseen surfaces, thin parts, and reflections can leave incomplete or approximate geometry.</p></article></div></section>
 
   <section class="section paper photo" aria-labelledby="photo-title">
@@ -403,11 +456,11 @@
 <th id="cmp-lite" scope="col" headers="cmp-perspectra" class="our-edition lite">Lite<span class="column-price">$14</span></th>
 <th id="cmp-standard" scope="col" headers="cmp-perspectra" class="our-edition standard">Standard<span class="column-price">$28</span></th>
 <th id="cmp-pro" scope="col" headers="cmp-perspectra" class="our-edition pro">Pro<span class="column-price">$35 during beta</span></th>
-<th id="cmp-plotter" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/perspective-plotter" target="_blank" rel="noopener" aria-label="Perspective Plotter: official features and pricing">Perspective Plotter ↗</a><span class="column-price">$18</span></th>
-<th id="cmp-ct7" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/camera-tracker" target="_blank" rel="noopener" aria-label="Camera Tracker 7: official version-specific features">Camera Tracker 7 ↗</a><span class="column-price">$35</span></th>
-<th id="cmp-geo" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://keentools.io/products/geotracker-for-blender" target="_blank" rel="noopener" aria-label="GeoTracker: official features and pricing">GeoTracker ↗</a><span class="column-price">$19.99/mo</span></th>
-<th id="cmp-motiongen" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/motiongen" target="_blank" rel="noopener" aria-label="MotionGen Pro: official features and pricing">MotionGen Pro ↗</a><span class="column-price">$29</span></th>
-<th id="cmp-blendcap" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/blendcap" target="_blank" rel="noopener" aria-label="BlendCap: official features and pricing">BlendCap ↗</a><span class="column-price">$60</span></th>
+<th id="cmp-plotter" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/perspective-plotter?ref=7487" target="_blank" rel="noopener" aria-label="Perspective Plotter: official features and pricing">Perspective Plotter ↗</a><span class="column-price">$18</span></th>
+<th id="cmp-ct7" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/camera-tracker?ref=7487" target="_blank" rel="noopener" aria-label="Camera Tracker 7: official version-specific features">Camera Tracker 7 ↗</a><span class="column-price">$35</span></th>
+<th id="cmp-geo" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://keentools.io/products/geotracker-for-blender?ref=7487" target="_blank" rel="noopener" aria-label="GeoTracker: official features and pricing">GeoTracker ↗</a><span class="column-price">$19.99/mo</span></th>
+<th id="cmp-motiongen" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/motiongen?ref=7487" target="_blank" rel="noopener" aria-label="MotionGen Pro: official features and pricing">MotionGen Pro ↗</a><span class="column-price">$29</span></th>
+<th id="cmp-blendcap" scope="col" headers="cmp-others" class="competitor"><a class="product-source" href="https://superhivemarket.com/products/blendcap?ref=7487" target="_blank" rel="noopener" aria-label="BlendCap: official features and pricing">BlendCap ↗</a><span class="column-price">$60</span></th>
 </tr></thead>
 <tbody>
 <tr><th scope="row" id="cmp-systems">Operating systems</th>
@@ -586,8 +639,8 @@
 </table></div><p class="comparison-key" id="comparison-key"><strong>✓ Included</strong> · <strong>— Not included in this workflow</strong> · <strong>Auto</strong> automatic processing · <strong>Manual</strong> user-set guides or geometry · <strong>Auto + Manual</strong> automatic processing with manual setup or editing. Planned features are not included yet.</p>
 <div class="comparison-methods" aria-label="How the workflows differ">
 <p><strong>Floor + scale:</strong> Perspectra estimates both from the image or clip; you can refine the floor and calibrate scale to a known size. Perspective Plotter uses manually placed guides and a reference distance. GeoTracker takes the scene reference from your supplied geometry.</p>
-<p><strong>GeoTracker:</strong> its “model” is a <em>3D mesh you supply</em>, not an AI model. You place pins to align it, then it can solve the camera and track automatically. Zoom is solved automatically after setup. It tracks existing geometry rather than reconstructing a new mesh. <a href="https://keentools.io/products/geotracker-for-blender" target="_blank" rel="noopener">Workflow details ↗</a></p>
-<p><strong>Camera Tracker 7:</strong> choose Normal, Tripod, or 360° and enable Zoom when needed; tracking then runs automatically. It attempts automatic ground alignment, with Ground and Scale tools for manual calibration. Includes an editable mask system, automatic actor masks, and dense point-cloud reconstruction. Actor masks exclude people from camera tracking; they do not generate body animation. <a href="https://cgmatter.github.io/website/html/cameratracker_v7/choose_settings.html" target="_blank" rel="noopener">Settings ↗</a> · <a href="https://cgmatter.github.io/website/html/cameratracker_v7/operators.html" target="_blank" rel="noopener">Editing tools ↗</a></p>
+<p><strong>GeoTracker:</strong> its “model” is a <em>3D mesh you supply</em>, not an AI model. You place pins to align it, then it can solve the camera and track automatically. Zoom is solved automatically after setup. It tracks existing geometry rather than reconstructing a new mesh. <a href="https://keentools.io/products/geotracker-for-blender?ref=7487" target="_blank" rel="noopener">Workflow details ↗</a></p>
+<p><strong>Camera Tracker 7:</strong> choose Normal, Tripod, or 360° and enable Zoom when needed; tracking then runs automatically. It attempts automatic ground alignment, with Ground and Scale tools for manual calibration. Includes an editable mask system, automatic actor masks, and dense point-cloud reconstruction. Actor masks exclude people from camera tracking; they do not generate body animation. <a href="https://cgmatter.github.io/website/html/cameratracker_v7/choose_settings.html?ref=7487" target="_blank" rel="noopener">Settings ↗</a> · <a href="https://cgmatter.github.io/website/html/cameratracker_v7/operators.html?ref=7487" target="_blank" rel="noopener">Editing tools ↗</a></p>
 <p><strong>Manual repair:</strong> Perspectra includes points, edges, surfaces, local refinement, bridges, and block matching. Camera Tracker 7 includes Align, Point, Smooth, Defunk, and mask editing; GeoTracker offers pins and masks.</p>
 </div>
 <div class="edition-takeaways" aria-labelledby="takeaways-title"><h3 id="takeaways-title">What you get with each edition.</h3>
@@ -629,7 +682,7 @@
     <div class="ambient-field" data-ambient="" aria-hidden="true" data-state="running"><canvas width="720" height="235"></canvas></div>
     <div class="related-grid">
       <article>
-        <a class="related-demo" href="https://www.youtube.com/watch?v=S1y76nFG-4w" target="_blank" rel="noopener" aria-label="Watch the Light Painter demo on YouTube">
+        <a class="related-demo" href="https://www.youtube.com/watch?v=S1y76nFG-4w&amp;ref=7487" target="_blank" rel="noopener" aria-label="Watch the Light Painter demo on YouTube">
           <img style="--banner-preview:url(data:image/webp;base64,UklGRuwBAABXRUJQVlA4IOABAACQCQCdASowABgAPsVOnkunpCKhsA1Q8BiJbACdMoR+It/9qOe00yDegF/rtXQUe5ZDKPvKK1Cv6ZSRxxaTGwXxtLyobdRL3guS5UXLrOS///d6GWXgAP49SedtbS/D4uHlMvqZT6w8O9bCvz4SNQ9qgl0ayKMmpcHgRrFtcpO6+P8k5ZNbSK0lxAgdSxHhknENPB4jD9pigYvFichkCt30t//wQWrLPy7txnx886TjOO+yAt9jfhyOXDkgdzxzYk3nI2jeQaoEGWPx30e/4F7AOEpYqYFTdd6XGVWuIWbAbwoddVtMlVf22K/f36VeGWPS4ROYyuBzkptHJiBTPCeIniGBlPAMcJZOEXZqzHz7DO59BdUo0SjOjJPgPpDyWFOT2tlsQ2cEHnrWyIEP/Vn+/BXWL/UvxOKLawA77t4ZBJCocd3kqo/Irre2hiNFr/nRI9h9naGrvpsNBET870WeISJ/UEEQdorw4ojhGalTX58KSizPCn+Do7kSxbFrtKpXsUR7JZG69IcrOFt8qaOb0vu7KSyCoAm4RBRMKFtXRqvVasVnOrxvPYcH1hOcJxdgFcEbrTSwH8Fu18qBLWqWZoWoKc96hDri88TugCNZCA7FQyudq3twxlC5TUVYAAA=)" src="assets/light-painter-product-banner.webp" width="1200" height="600" loading="lazy" alt="">
           <span aria-hidden="true">▶ &nbsp;Watch demo</span>
         </a>
@@ -638,7 +691,7 @@
         <a class="related-shop" href="https://superhivemarket.com/products/light-painter?ref=7487" target="_blank" rel="noopener">Explore Light Painter <span aria-hidden="true">↗</span></a>
       </article>
       <article>
-        <a class="related-demo" href="https://www.youtube.com/watch?v=RCLQ-ho6mnc" target="_blank" rel="noopener" aria-label="Watch the ShaderView demo on YouTube">
+        <a class="related-demo" href="https://www.youtube.com/watch?v=RCLQ-ho6mnc&amp;ref=7487" target="_blank" rel="noopener" aria-label="Watch the ShaderView demo on YouTube">
           <img style="--banner-preview:url(data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAADQCACdASowABsAPs1OoEunpCMhsBqtUPAZiWwArDlBVt5XEMQHExmPe98NrDiG4hxw1wxM5RsbbMp39GoGPfQ9v5BH8qzd5SytwoktXaRAAP7xI/mBtuw+CVRZrPHOoP8Q3Ksu8XjSo4ArkryendgCHNxNklm9Mz8N4vT6d2Cs80Ncz7mGkUNVvzZbaP4ON150NpBXFjb9jLW6U7Mfgk5eh0pg+a0w+hoO3N46dDjKi4tAuE3TaoeWjrSj0kBjI6K1X9z+A3lXCId7fnX0YGlB0E5IWPNWi6wVv4tqCXVc+Ct3QUVlQMUqYnJQDufHh9ZtQb5DXGKaegeO+2H+UhiHQZwaytX8y94tq1qfa346bqmU3E9gW5WZwvgthuS/IcMw1J9tKQR84dFEKg0Hu2XdtgoX+ryulN+5Qk0WNTqbdTZv/40EmnsHljbDo8SZ+ev1lS4D6Pg9u4ZmM62gBONECRuliMZctINFt44HB/NBat9CxLtVy5bvoiUvQ77DH5Hi71BJgkGHkleZAAccpXDeNhVKFtLdXsbtYogA)" src="assets/shader-demo-banner.webp" width="960" height="540" loading="lazy" alt="">
           <span aria-hidden="true">▶ &nbsp;Watch demo</span>
         </a>
