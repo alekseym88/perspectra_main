@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/landing.css?v=3d06e992c1">
   <link rel="stylesheet" href="assets/reference-surfaces.css?v=6e189f4ab3">
-  <link rel="stylesheet" href="assets/hero-particles.css?v=2df2a0e0ce">
+  <link rel="stylesheet" href="assets/hero-particles.css?v=holiday-1">
   <script defer src="assets/manifest.js?v=5c05de2f2c"></script>
   <script defer src="assets/three-r160.min.js"></script>
   <script defer src="assets/landing.js?v=d466593499"></script>
@@ -24,15 +24,56 @@
 <main class="page">
   <section class="hero section" aria-labelledby="hero-title">
     <div class="hero-terrain" aria-hidden="true"><canvas width="900" height="560"></canvas></div>
-    <aside class="pro-offer" aria-label="Limited-time Perspectra Pro offer">
-      <div class="pro-offer-layout">
-        <strong class="pro-offer-discount">30% <span>off Pro only</span></strong>
-        <div class="pro-offer-details">
-          <p class="pro-offer-limit">Limited-time offer</p>
-          <p class="pro-offer-price">Perspectra Pro <strong>$35</strong> <s><span class="sr-only">Previously </span>$50</s></p>
-          <p class="pro-offer-terms">The price rises when the motion capture tools leave beta.</p>
-        </div>
-      </div>
+    <aside class="holiday-offer" aria-label="Perspectra Holiday Special">
+      <svg class="holiday-garland" viewBox="-310 -60 620 120" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="holiday-silk" x2="0" y2="1">
+            <stop stop-color="#b63b44"/><stop offset=".52" stop-color="#782436"/><stop offset="1" stop-color="#411927"/>
+          </linearGradient>
+          <path id="holiday-star" d="M0-11 3-3.7 10.6-3.4 4.7 1.9 6.5 9 0 5-6.5 9-4.7 1.9-10.6-3.4-3-3.7Z"/>
+          <path id="holiday-spark" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12Z"/>
+          <g id="holiday-sprig" fill="none" stroke-linecap="round">
+            <path stroke="#a6bdb8" stroke-width="2" d="M0 0Q39 4 80-3"/>
+            <path stroke="#9bafae" stroke-width="1.45" d="M0 0l13 14M6 0l13 15M12 1l14 15M18 1l16 14M24 1l16 13M30 1l17 12M36 1l18 11M42 0l17 10M48 0l18 8M54-1l18 7M60-1l17 5M65-2l17 4M70-2l16 1"/>
+            <path stroke="#e3f4ee" stroke-width="1.55" d="M0 0l14-12M6 0l13-13M12 1l14-15M18 1l14-14M24 1l16-15M30 1l16-14M36 1l16-14M42 0l17-12M48 0l17-12M54-1l18-10M60-1l17-8M65-2l18-6M70-2l18-3"/>
+            <path stroke="#fff6df" stroke-width=".85" d="M4 0l17 9M15 1l20 9M27 1l19 7M39 1l19 5M51 0l18 3M12 0l20-7M22 1l18-6M35 0l19-6M48 0l18-5"/>
+          </g>
+          <g id="holiday-bough">
+            <path d="M40-3Q154 48 267-16" fill="none" stroke="#ffdda3" stroke-width="2"/>
+            <use href="#holiday-sprig" transform="translate(69 7) rotate(-22) scale(.85 .82)"/>
+            <use href="#holiday-sprig" transform="translate(186 13) rotate(-19) scale(1.08 .95)"/>
+            <use href="#holiday-sprig" transform="translate(125 18) rotate(-4) scale(1.1 1)"/>
+            <use href="#holiday-sprig" transform="translate(57 3) rotate(13) scale(1.08 1)"/>
+            <g fill="#ffe5aa">
+              <use href="#holiday-spark" transform="translate(172 -18)"/>
+              <use href="#holiday-spark" transform="translate(122 -34) scale(.48)"/>
+              <use href="#holiday-spark" transform="translate(287 13) scale(.65)"/>
+              <circle cx="155" cy="-27" r="1.6"/><circle cx="193" cy="-11" r="1.1"/>
+              <circle cx="234" cy="-24" r="1.4"/><circle cx="268" cy="18" r="1.3"/>
+            </g>
+          </g>
+          <g id="holiday-ribbon" stroke-linejoin="round">
+            <path fill="url(#holiday-silk)" d="M7-9Q42 0 66 31L46 29 35 42Q25 13 5 0Z"/>
+            <path fill="none" stroke-width="1" d="M10-4Q39 9 56 30M8-1Q31 13 41 35M17 13Q33 7 39 9M23 19Q37 13 47 14M29 28Q41 21 56 21"/>
+            <path fill="url(#holiday-silk)" d="M8-16C29-32 52-53 69-49Q76-48 79-32L85-6C88 16 52 14 8-3Z"/>
+            <path fill="none" stroke-width="1" d="M11-11C34-26 60-45 77-37M11-7C32-18 64-33 81-24M14-3C37-9 65-19 84-11M25-29Q32-19 32 4M38-38Q47-26 47 8M52-46Q62-35 63 10M66-49Q73-42 78 8"/>
+            <path fill="#571c2c" d="M10-3Q74-18 84-2C87 12 55 17 10-3Z"/>
+            <path fill="none" stroke-width="1" d="M26-5Q57 7 83 2M48-8Q57 0 56 10M68-8Q75-2 74 9"/>
+          </g>
+        </defs>
+        <use href="#holiday-bough"/><use href="#holiday-bough" transform="scale(-1 1)"/>
+        <g class="holiday-bow" stroke="#ffcfab" stroke-width="2.4">
+          <use href="#holiday-ribbon"/><use href="#holiday-ribbon" transform="scale(-1 1)"/>
+          <rect x="-14" y="-23" width="28" height="28" rx="8" fill="url(#holiday-silk)"/>
+          <path fill="none" stroke-width="1" d="M-5-23Q-8-10-5 5M5-23Q8-10 5 5M-14-15Q0-17 14-15M-14-5Q0-3 14-5"/>
+        </g>
+      </svg>
+      <p class="holiday-message">
+        <svg aria-hidden="true" viewBox="-12 -12 24 24"><use href="#holiday-star"/></svg>
+        <span>Holiday Special</span>
+        <span><strong style="padding-right: 8px;">30% off</strong> until <time datetime="2026-12-23">December 23</time></span>
+        <svg aria-hidden="true" viewBox="-12 -12 24 24"><use href="#holiday-star"/></svg>
+      </p>
     </aside>
     <p class="eyebrow"><span class="tiny-square"></span>A smarter camera tracking for Blender</p>
     <h1 id="hero-title"><span>Solve the camera</span> <span>in one click.</span></h1>

@@ -32,7 +32,7 @@
 .launch-promo.is-live .signal-middle{opacity:0}
 .launch-promo.is-live .promo-particles{opacity:1}
 @media(max-width:600px){
-  .hero.section{padding-top:42px;padding-bottom:116px}
+  .hero.section{padding-top:clamp(42px, 10vw, 60px);padding-bottom:116px}
   .hero-terrain{block-size:480px}
   .hero .hero-facts{margin-bottom:32px}
   .hero .launch-terms{font-size:12px}
@@ -56,73 +56,79 @@
   .hero .launch-promo{color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none}
 }
 
-.pro-offer {
+/* The bow straddles the top rail. Keep its tails above the live offer text. */
+.holiday-offer {
   container-type: inline-size;
-  border: 1px solid #826c46;
-  border-radius: 14px;
-  background: linear-gradient(110deg, #302a33, #1b192b 75%);
-  text-align: start;
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
+  border: 2px solid #ffb59d;
+  background:
+    radial-gradient(ellipse at top, #943c4154, transparent 70%),
+    linear-gradient(105deg, #35232c, #171722 36% 64%, #35232c);
+  box-shadow: inset 0 0 18px #ff63432e, 0 0 9px #ff704b80, 0 0 38px #e9472929;
 }
-.pro-offer-layout {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding-inline-end: 1.25rem;
+.holiday-offer::before, .holiday-offer::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  mask: linear-gradient(to right, black 1.2rem, transparent 1.2rem calc(100% - 1.2rem), black 0),
+        linear-gradient(to bottom, black 1.2rem, transparent 1.2rem calc(100% - 1.2rem), black 0);
+  mask-composite: intersect;
+  border: 2px solid;
+  inset: -11px;
+  color: #ffd4b9;
 }
-.pro-offer-discount {
-  display: grid;
-  align-content: center;
-  align-self: stretch;
-  padding: 1.2rem;
-  border-radius: 13px 0 0 13px;
-  color: #302116;
-  background: linear-gradient(130deg, #ffe0a4, #edb568);
-  font: 700 clamp(2rem, 7cqi, 3.25rem)/1 var(--heading);
-  letter-spacing: -.065em;
+.holiday-offer::after {
+  inset: 7px;
+  color: #ffc39588;
+  border-width: 1px;
 }
-.pro-offer-discount span, .pro-offer-limit {
-  font: 700 .75rem/1.4 var(--mono);
-  letter-spacing: .07em;
-  text-transform: uppercase;
+.holiday-garland {
+  position: absolute;
+  width: 84%;
+  top: -2px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px #170c13) drop-shadow(0 0 4px #ffe7bf47);
 }
-.pro-offer-discount span { margin-top: .35rem; }
-.pro-offer-details { padding-block: 1.1rem; }
-.pro-offer-limit { color: #ffcf85; }
-.pro-offer-price {
+.holiday-bow { filter: drop-shadow(0 0 5px #ff493a); }
+.holiday-message {
   display: flex;
-  flex-wrap: wrap;
-  gap: .25em .5em;
-  align-items: baseline;
-  margin-block: .25rem;
-  font: 600 clamp(1.1rem, 3.4cqi, 1.55rem)/1.3 var(--sans);
-  color: #fff8ed;
-}
-.pro-offer-price s, .pro-offer-terms { font: 400 .875rem/1.45 var(--sans); color: #ccc5d2; }
-.pro-offer-link {
-  display: inline-flex;
-  gap: .55rem;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding-inline: .9rem;
-  border: 1px solid #9e8259;
-  border-radius: 6px;
-  color: #ffdda5;
-  font-weight: 600;
-  text-decoration: none;
+  gap: .55em;
+  padding: 6.7cqi .75rem 1.05rem;
+  color: #fff8eb;
+  font: 700 clamp(1rem, 3.3cqi, 1.55rem)/1.25 var(--sans);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px #ff9b7033;
 }
-.pro-offer-link:hover { background: #ffcd7d17; }
+
+.holiday-message strong { color: #ffda8d; font-weight: inherit; }
+.holiday-message svg {
+  width: 1em;
+  flex: none;
+  fill: #ffda8d;
+  filter: drop-shadow(0 0 5px #ffac4280);
+}
 @container (max-width: 32rem) {
-  .pro-offer-layout { grid-template-columns: 1fr; gap: 0; padding: 0; }
-  .pro-offer-discount {
-    display: flex;
-    align-items: baseline;
-    gap: .6rem;
-    border-radius: 13px 13px 0 0;
-    padding: .65rem 1rem;
+  .holiday-garland { width: 96%; }
+  .holiday-message {
+    display: grid;
+    grid-template-columns: 1.1em minmax(0,1fr) 1.1em;
+    gap: .25em .35em;
+    padding: 9cqi .9rem .95rem;
+    font-size: clamp(.8rem, 4.5cqi, 1.2rem);
   }
-  .pro-offer-discount span { margin: 0; }
-  .pro-offer-details { padding: .85rem 1rem .65rem; }
-  .pro-offer-link { justify-self: start; margin: 0 1rem .85rem; }
+  .holiday-message span:first-of-type { font-size: 1.35em; }
+  .holiday-message svg { grid-row: 1 / 3; }
+  .holiday-message svg:last-child { grid-column: 3; }
+}
+@media (forced-colors: active) {
+  .holiday-offer { border-color: CanvasText; }
+  .holiday-garland, .holiday-message svg { visibility: hidden; }
 }
